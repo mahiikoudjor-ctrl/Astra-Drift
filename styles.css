@@ -1,0 +1,457 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Outfit:wght@400;600;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #090b1a;
+  --panel: rgba(12, 15, 37, 0.78);
+  --cyan: #64efff;
+  --violet: #9d65ff;
+  --pink: #ff4bb3;
+  --text: #f5f7ff;
+  --muted: #9ba3bd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(105, 70, 255, 0.18), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(0, 231, 255, 0.10), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  width: min(100%, 760px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+}
+
+.topbar,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar {
+  padding: 0 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+
+.brand strong {
+  color: var(--cyan);
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(100, 239, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(100, 239, 255, 0.08);
+  color: var(--cyan);
+  box-shadow: 0 0 22px rgba(100, 239, 255, 0.18);
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 18px;
+  transition: 180ms ease;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.game-shell {
+  position: relative;
+  width: min(100%, 480px);
+  min-height: 0;
+  margin: auto;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  border: 1px solid rgba(140, 155, 255, 0.18);
+  border-radius: 28px;
+  background: #07091a;
+  box-shadow:
+    0 24px 90px rgba(0, 0, 0, 0.55),
+    0 0 60px rgba(96, 77, 255, 0.10);
+  isolation: isolate;
+}
+
+.game-shell::after {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.hud {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  pointer-events: none;
+}
+
+.hud-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: 'Chakra Petch', sans-serif;
+  text-transform: uppercase;
+}
+
+.hud-card span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.hud-card strong {
+  font-size: 20px;
+}
+
+.hud-center {
+  align-items: center;
+}
+
+.hud-right {
+  align-items: flex-end;
+}
+
+.hud-right strong {
+  color: var(--pink);
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  text-shadow: 0 0 12px rgba(255, 75, 179, 0.45);
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(99, 74, 255, 0.22), transparent 38%),
+    linear-gradient(rgba(6, 8, 24, 0.54), rgba(6, 8, 24, 0.88));
+  text-align: center;
+  backdrop-filter: blur(5px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.panel.compact {
+  background: rgba(6, 8, 24, 0.86);
+  backdrop-filter: blur(14px);
+}
+
+.panel.hidden,
+.hud.hidden,
+.mobile-hint.hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin-bottom: 13px;
+  color: var(--cyan);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.07em;
+  text-shadow: 0 8px 38px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+  font-size: clamp(46px, 13vw, 76px);
+}
+
+h1 span,
+h2 span {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cyan);
+  text-shadow: 0 0 24px rgba(100, 239, 255, 0.18);
+}
+
+h2 {
+  margin-bottom: 28px;
+  font-size: clamp(42px, 12vw, 66px);
+}
+
+.panel p {
+  max-width: 330px;
+  margin: 24px auto 28px;
+  color: #bcc3d8;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.primary-button {
+  display: flex;
+  width: min(100%, 270px);
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px 15px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #6e66ff, #9d65ff);
+  color: white;
+  cursor: pointer;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 28px rgba(128, 93, 255, 0.28);
+  transition: 180ms ease;
+}
+
+.primary-button b {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 17px;
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+  outline: none;
+  filter: brightness(1.12);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(128, 93, 255, 0.38);
+}
+
+.controls {
+  display: flex;
+  gap: 22px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+kbd {
+  padding: 3px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 9px;
+}
+
+.best {
+  margin-top: 26px;
+  color: #74809d;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.best strong {
+  margin-left: 7px;
+  color: var(--cyan);
+  font-size: 13px;
+}
+
+.text-button {
+  margin-top: 18px;
+  padding: 8px 15px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.text-button:hover,
+.text-button:focus-visible {
+  color: var(--cyan);
+  outline: none;
+}
+
+.result-grid {
+  display: grid;
+  width: min(100%, 270px);
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.result-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px;
+}
+
+.result-grid div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.result-grid span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.result-grid strong {
+  color: var(--cyan);
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 24px;
+}
+
+.mobile-hint {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  z-index: 4;
+  width: max-content;
+  max-width: 90%;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  background: rgba(8, 10, 28, 0.72);
+  color: #c5cad9;
+  font-size: 11px;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 300ms ease;
+}
+
+footer {
+  padding: 0 5px;
+  color: #59617a;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 540px) {
+  .app {
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .game-shell {
+    width: min(100%, calc((100dvh - 92px) * 2 / 3));
+    border-radius: 20px;
+  }
+
+  .panel {
+    padding: 28px;
+  }
+
+  .panel p {
+    margin: 18px auto 22px;
+  }
+
+  .controls {
+    display: none;
+  }
+
+  footer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
